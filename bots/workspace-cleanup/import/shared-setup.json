@@ -1,0 +1,12 @@
+{
+  "template": "Workspace cleanup",
+  "firstSteps": "Lists workspaces whose pull request merged or that haven’t changed in two weeks, with any uncommitted changes. It removes only the ones you pick.",
+  "connectors": [
+    "github"
+  ],
+  "toolsToSignIn": [],
+  "schedulesOff": [
+    "Workspace cleanup: Workspaces ready to remove"
+  ],
+  "eventsSuggested": []
+}

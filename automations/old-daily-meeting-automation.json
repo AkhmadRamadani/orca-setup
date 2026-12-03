@@ -1,0 +1,45 @@
+﻿{
+    "id":  "81aa4072-356b-4a1f-a010-990d8cbbac6b",
+    "name":  "daily meeting",
+    "prompt":  "git fetch dan git pull dulu.\r\nBahasa indonesia, tapi untuk feature name dan teknikal terms, use default name.\r\nBikin laporan harian dari GitLab pakai glab. Semua akses READ-ONLY: jangan push, komen, ubah label, atau checkout branch. Cukup git fetch.\r\n\r\n## Setup\r\n- Host: gitlab.att.id (export GITLAB_HOST=gitlab.att.id), project: hcga/monorepo_stellar (URL-encoded: hcga%2Fmonorepo_stellar), user: akhmad.\r\n- Semua list pakai --paginate dan per_page=100.\r\n\r\n## Rentang waktu\r\n- Hitung pakai zona Asia/Jakarta (WIB, UTC+7).\r\n- Hari ini Senin → START = Jumat lalu 00:00 WIB (mencakup Jumat, Sabtu, Minggu). Selain Senin → START = kemarin 00:00 WIB.\r\n- API GitLab pakai UTC: 00:00 WIB = 17:00 UTC hari sebelumnya. Bandingkan semua timestamp dengan START versi UTC.\r\n\r\n## Data yang diambil\r\n1. Event saya: `glab api --paginate \"events?after=\u003ctanggal START dikurangi 1 hari\u003e\u0026per_page=100\"` (parameter after bersifat eksklusif), lalu filter created_at \u003e= START.\r\n2. MR saya sejak START: `projects/:id/merge_requests?author_username=akhmad\u0026state=all\u0026updated_after=\u003cSTART UTC\u003e`. Klasifikasi pakai merged_at / created_at / closed_at \u003e= START.\r\n3. Untuk tiap MR saya yang masih open:\r\n   - `merge_requests/:iid` → detailed_merge_status, head_pipeline.status, source_branch\r\n   - `merge_requests/:iid/reviewers` → state tiap reviewer (unreviewed / reviewed / requested_changes / approved). Verdict terakhir = state reviewer yang paling baru berubah.\r\n   - `merge_requests/:iid/approvals` → sudah approved atau belum\r\n   - `merge_requests/:iid/discussions` → hitung thread yang resolvable dan belum resolved. Catat juga thread yang komentar terakhirnya dari akhmad dan belum dibalas reviewer.\r\n   - `merge_requests/:iid/closes_issues` → issue yang terkait\r\n4. Issue open yang di-assign ke saya: `projects/:id/issues?assignee_username=akhmad\u0026state=opened`, ambil label workflow::*.\r\n5. Issue workflow::ready tanpa assignee: `projects/:id/issues?labels=workflow::ready\u0026assignee_id=None\u0026state=opened`.\r\n   - Buang yang parent: cek lewat GraphQL (workItems → widget HIERARCHY → hasChildren = true).\r\n6. Blocked = punya label workflow::blocked, ATAU `issues/:iid/links` punya link_type is_blocked_by ke issue yang masih open.\r\n7. Untuk tiap source_branch MR open (jalankan `git fetch origin --prune` dulu):\r\n   - Ketinggalan: `git rev-list --count origin/\u003cbranch\u003e..origin/main`\r\n   - Conflict: `git merge-tree --write-tree --quiet origin/main origin/\u003cbranch\u003e` (exit 1 = conflict). Cocokkan juga dengan detailed_merge_status.\r\n   - Migrasi: `npm run check:migration-numbers -- --head origin/\u003cbranch\u003e`, catat lolos/gagal beserta alasan singkatnya.\r\n\r\n## Cara mengelompokkan\r\n- Kelompokkan per FITUR, bukan per MR. Satu fitur bisa terdiri dari beberapa MR atau issue; gabungkan lewat closes_issues, issue terkait, atau epic yang sama.\r\n- Nama fitur diambil dari judul atau deskripsi issue/epic, lalu ditulis ulang supaya dimengerti orang non-engineer. Tambahkan penjelasan singkat kalau namanya masih teknis.\r\n- MR tanpa issue → pakai judul MR yang disederhanakan.\r\n- Jangan mengarang tujuan atau isi fitur yang tidak tertulis di GitLab.\r\n\r\n## Isi tiap bagian\r\n- Udah kelar: MR yang merged sejak START, plus issue yang ditutup sejak START.\r\n- Masih diberesin: MR open dan issue yang di-assign ke saya dengan workflow::in-progress / review (atau sejenisnya). Tulis apa yang kurang, ambil dari data: pipeline gagal, menunggu review, ada N thread belum resolved, conflict, ketinggalan N commit, cek migrasi gagal.\r\n- Mau dikerjain: issue yang di-assign ke saya dan belum dimulai, lalu issue workflow::ready tanpa assignee dengan tanda \"(belum ada yang pegang)\". Jangan masukkan yang blocked atau parent.\r\n  - Urutan: label priority::* (tertinggi dulu), lalu due date terdekat, lalu iid terkecil.\r\n\r\n## Format output\r\nKeluarkan HANYA laporan di bawah ini: tanpa penjelasan proses, tanpa tabel, siap paste. Bahasa Indonesia santai dan singkat, maksimal 1 baris per poin. Kalau suatu bagian kosong, tulis \"- belum ada\".\r\n\r\n**Udah kelar**\r\n- **\u003cFitur\u003e**: \u003capa yang selesai\u003e\r\n\r\n**Masih diberesin**\r\n- **\u003cFitur\u003e**: \u003capa yang kurang\u003e (#issue)\r\n\r\n**Mau dikerjain**\r\n- **\u003cFitur\u003e**: \u003capa\u003e (#issue)\r\n\r\n**Catatan**\r\n- Satu baris per kejanggalan. Contohnya: label workflow tidak sesuai kondisi (misalnya masih ready padahal MR sudah ada, atau ada 2 label workflow), MR conflict, cek migrasi gagal, reviewer belum merespons review request atau thread, pipeline gagal di MR yang sudah approved.\r\n- Bagian Catatan dihilangkan kalau tidak ada kejanggalan.",
+    "precheck":  null,
+    "agentId":  "codex",
+    "runContext":  {
+                       "kind":  "workspace-run",
+                       "projectId":  "git:gitlab.att.id/hcga/monorepo_stellar",
+                       "hostId":  "local",
+                       "projectHostSetupId":  "6ad2cf3e-a1af-4a0b-9113-751aa0aef905",
+                       "repoId":  "6ad2cf3e-a1af-4a0b-9113-751aa0aef905",
+                       "path":  "C:/Users/Lenovo YOGA/Documents/Work/monorepo_stellar"
+                   },
+    "sourceContext":  null,
+    "projectId":  "6ad2cf3e-a1af-4a0b-9113-751aa0aef905",
+    "executionTargetType":  "local",
+    "executionTargetId":  "local",
+    "schedulerOwner":  "local_host_service",
+    "workspaceMode":  "new_per_run",
+    "workspaceId":  null,
+    "baseBranch":  null,
+    "reuseSession":  false,
+    "timezone":  "Asia/Jakarta",
+    "rrule":  "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=8;BYMINUTE=30",
+    "dtstart":  1794274143482,
+    "enabled":  true,
+    "nextRunAt":  1796347800000,
+    "missedRunPolicy":  "run_once_within_grace",
+    "missedRunGraceMinutes":  0,
+    "createdAt":  1793948219581,
+    "updatedAt":  1796261645659,
+    "lastRunAt":  1796261645659,
+    "surface":  "chat",
+    "launchPreferences":  {
+                              "model":  "gpt-6-sol"
+                          },
+    "extraAgentArgs":  "-m gpt-6-sol",
+    "launchSetup":  {
+                        "surface":  "chat",
+                        "launchPreferences":  {
+                                                  "model":  "gpt-6-sol"
+                                              }
+                    }
+}

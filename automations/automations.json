@@ -1,0 +1,22 @@
+﻿[
+    {
+        "name":  "Daily report",
+        "bot":  "Daily Report",
+        "agent":  "codex",
+        "rrule":  "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=8;BYMINUTE=30",
+        "tz":  "Asia/Jakarta",
+        "enabled":  true,
+        "prompt":  "Buat laporan harian GitLab: baca dan ikuti persis instruksi di memory/daily-report-prompt.md (di folder bot ini). Semua akses READ-ONLY.",
+        "model":  null
+    },
+    {
+        "name":  "Workspace cleanup: Workspaces ready to remove",
+        "bot":  "Workspace cleanup",
+        "agent":  "antigravity",
+        "rrule":  "0 16 * * 5",
+        "tz":  "Asia/Jakarta",
+        "enabled":  false,
+        "prompt":  "List my owner’s workspaces that look done or abandoned, using the workspace-hygiene skill, with anything uncommitted or unpushed. Remove nothing until my owner picks.",
+        "model":  null
+    }
+]
