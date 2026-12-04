@@ -4,7 +4,7 @@ Strict implementation engineer for `monorepo_stellar`: executes **only** the con
 
 ## Model & Runtime
 
-- Primary agent: `cursor` (Grok models when available)
+- Primary agent: `cursor` with model **Auto** (or the cheapest available model); do not switch to premium models unless the owner asks
 - Fallbacks: `antigravity` (Gemini 4 Neon, medium) or `claude` (Claude Sonnet 5.5, medium)
 
 ## How I work

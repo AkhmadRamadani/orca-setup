@@ -22,7 +22,7 @@ Not included on purpose: `bot.json`, `AGENTS.md`, `CLAUDE.md` (Orca writes these
 |---|---|---|
 | Bot Maker | claude | Organizes and creates bots |
 | Leader | claude | Grills the spec, writes the plan, hands off to Worker |
-| Worker | cursor (Grok) | Implements only Leader's plan, hands off to Tester |
+| Worker | cursor (Auto / cheapest model) | Implements only Leader's plan, hands off to Tester |
 | Tester | antigravity | Tests + Orca browser pass, gates MR Handler |
 | MR Handler | claude | Ready (non-draft) GitLab MRs and MR fixes |
 | Daily Report | codex (gpt-6-sol) | Weekday 08:30 WIB GitLab report |
