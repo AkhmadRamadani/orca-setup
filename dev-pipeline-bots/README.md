@@ -4,13 +4,16 @@ Clean 4-bot engineering pipeline for `monorepo_stellar`:
 
 ```mermaid
 flowchart LR
-    Owner -->|Task / Issue| HOT["Head of Tech (claude)"]
-    HOT -->|Grills spec in rounds| Owner
-    HOT -->|Confirmed Plan| Worker["Worker (cursor / agy / claude)"]
-    Worker -->|Worktree + Diff + Spec| Tester["Tester (antigravity)"]
-    Tester -->|FAIL: Bug Report| Worker
-    Tester -->|PASS + Evidence| MR["MR Handler (claude)"]
-    MR -->|Ready MR / Fixes| GitLab["GitLab (gitlab.att.id)"]
+    Owner -->|Task / Issue| L["Leader (claude)"]
+    L -->|Grill in rounds| Owner
+    L -->|Plan + MR-ready checklist| W["Worker (cursor Auto)"]
+    W -->|Local commit, no push| T["Tester (antigravity)"]
+    T -->|FAIL, max 3 rounds| W
+    T -->|PASS + evidence| L
+    L -->|CHANGES| W
+    L -->|Local review APPROVED| MR["MR Handler (claude)"]
+    MR -->|One ready MR| GitLab["GitLab (gitlab.att.id)"]
+    MR -->|Batched review fixes / rework| L
 ```
 
 ## Bots in This Folder
